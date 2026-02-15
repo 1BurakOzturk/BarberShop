@@ -43,6 +43,9 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
+        // Auto-assign customer role to new registrations
+        $user->assignRole('customer');
+
         Auth::login($user);
 
         return redirect(route('dashboard', absolute: false));

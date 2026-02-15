@@ -20,11 +20,35 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    {{-- Barber-specific links --}}
+                    @role('barber')
+                        <x-nav-link :href="route('barber.appointments')" :active="request()->routeIs('barber.appointments')">
+                            {{ __('My Appointments') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('barber.availability')" :active="request()->routeIs('barber.availability')">
+                            {{ __('Availability') }}
+                        </x-nav-link>
+                    @endrole
+
+                    {{-- Owner-specific links --}}
+                    @role('owner')
+                        {{-- Will link to Filament admin in Milestone 5 --}}
+                    @endrole
                 </div>
             </div>
 
-            <!-- Settings Dropdown -->
+            <!-- Role Badge + Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
+                {{-- Role Badge --}}
+                @if(Auth::user()->hasRole('owner'))
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 me-3">Owner</span>
+                @elseif(Auth::user()->hasRole('barber'))
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 me-3">Barber</span>
+                @else
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 me-3">Customer</span>
+                @endif
+
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-slate-600 bg-white hover:text-slate-800 focus:outline-none transition ease-in-out duration-150">
@@ -75,6 +99,15 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            @role('barber')
+                <x-responsive-nav-link :href="route('barber.appointments')" :active="request()->routeIs('barber.appointments')">
+                    {{ __('My Appointments') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('barber.availability')" :active="request()->routeIs('barber.availability')">
+                    {{ __('Availability') }}
+                </x-responsive-nav-link>
+            @endrole
         </div>
 
         <!-- Responsive Settings Options -->
