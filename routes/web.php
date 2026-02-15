@@ -10,7 +10,20 @@ Route::get('/', function () {
 
 // Authenticated dashboard — redirects based on role
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $user = auth()->user();
+    $nextAppointment = null;
+    
+    // Check for next appointment if user can be a customer
+    if ($user) {
+        $nextAppointment = \App\Models\Appointment::where('customer_id', $user->id)
+            ->where('start_at', '>=', now())
+            ->whereIn('status', ['confirmed', 'pending'])
+            ->orderBy('start_at', 'asc')
+            ->with(['service', 'barber'])
+            ->first();
+    }
+
+    return view('dashboard', compact('nextAppointment'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Profile routes (all authenticated users)
