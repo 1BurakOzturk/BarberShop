@@ -69,14 +69,14 @@ Visit: [http://localhost:8000](http://localhost:8000)
 - 🗓 **Availability Management** — Barbers can block off days/ranges
 - 💰 **Finance Dashboard** — Income/expense tracking, weekly/monthly charts
 - 🔒 **Role-Based Access** — Spatie Laravel Permission
-- 📊 **Owner Panel** — Filament v3 admin dashboard
+- 📊 **Owner Panel** — Custom analytics dashboard
 
 ### Tech Stack
 | Layer     | Technology |
 |-----------|-----------|
 | Backend   | Laravel 12 |
 | Auth      | Laravel Breeze |
-| Admin     | Filament v3 |
+| Admin     | Custom Blade Dashboard |
 | Frontend  | Blade + Tailwind CSS |
 | Charts    | Chart.js |
 | DB        | SQLite (dev) / MySQL (prod) |
@@ -87,12 +87,12 @@ Visit: [http://localhost:8000](http://localhost:8000)
 ## 🧭 Milestones
 
 - [x] **Milestone 0**: Scaffolding — Laravel + Breeze + blue theme
-- [ ] **Milestone 1**: Roles & authorization (Spatie Permission)
-- [ ] **Milestone 2**: Core booking data model
-- [ ] **Milestone 3**: Customer booking flow
-- [ ] **Milestone 4**: Barber panel
-- [ ] **Milestone 5**: Owner dashboard (Filament)
-- [ ] **Milestone 6**: Polish & portfolio readiness
+- [x] **Milestone 1**: Roles & authorization (Spatie Permission)
+- [x] **Milestone 2**: Core booking data model & Seeders
+- [x] **Milestone 3**: Customer booking flow (Wizard + Slots)
+- [x] **Milestone 4**: Barber panel (Appointments & Availability)
+- [x] **Milestone 5**: Owner dashboard (Analytics & Finance)
+- [x] **Milestone 6**: Polish & portfolio readiness
 
 ---
 
@@ -101,20 +101,23 @@ Visit: [http://localhost:8000](http://localhost:8000)
 ```
 ├── app/
 │   ├── Http/Controllers/
+│   │   ├── BookingController.php
+│   │   ├── BarberController.php
+│   │   ├── FinanceController.php
+│   │   ├── ReportController.php
+│   │   └── ...
 │   ├── Models/
-│   └── Policies/
-├── config/
+│   └── Middleware/
 ├── database/
 │   ├── migrations/
 │   └── seeders/
 ├── resources/
-│   ├── css/
-│   ├── js/
 │   └── views/
 │       ├── layouts/
 │       ├── auth/
-│       ├── booking/        (Milestone 3)
-│       ├── barber/         (Milestone 4)
+│       ├── booking/        (Customer Flow)
+│       ├── barber/         (Barber Panel)
+│       ├── owner/          (Owner Dashboard)
 │       └── components/
 ├── routes/
 │   ├── web.php

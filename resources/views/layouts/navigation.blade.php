@@ -45,7 +45,15 @@
 
                     {{-- Owner-specific links --}}
                     @role('owner')
-                        {{-- Will link to Filament admin in Milestone 5 --}}
+                        <x-nav-link :href="route('owner.dashboard')" :active="request()->routeIs('owner.dashboard')">
+                            {{ __('Overview') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('finance.incomes')" :active="request()->routeIs('finance.incomes')">
+                            {{ __('Income') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('finance.expenses')" :active="request()->routeIs('finance.expenses')">
+                            {{ __('Expenses') }}
+                        </x-nav-link>
                     @endrole
                 </div>
             </div>
@@ -130,6 +138,18 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('barber.availability')" :active="request()->routeIs('barber.availability')">
                     {{ __('Availability') }}
+                </x-responsive-nav-link>
+            @endrole
+
+            @role('owner')
+                <x-responsive-nav-link :href="route('owner.dashboard')" :active="request()->routeIs('owner.dashboard')">
+                    {{ __('Overview') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('finance.incomes')" :active="request()->routeIs('finance.incomes')">
+                    {{ __('Income') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('finance.expenses')" :active="request()->routeIs('finance.expenses')">
+                    {{ __('Expenses') }}
                 </x-responsive-nav-link>
             @endrole
         </div>

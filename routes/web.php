@@ -36,12 +36,29 @@ Route::middleware(['auth'])->group(function () {
 });
 
 // ── Owner Routes (non-Filament) ──────────────────────────────────
-Route::middleware(['auth', 'role:owner'])->prefix('owner')->name('services.')->group(function () {
-    Route::get('/services/create', [\App\Http\Controllers\ServiceController::class, 'create'])->name('create');
-    Route::post('/services', [\App\Http\Controllers\ServiceController::class, 'store'])->name('store');
-    Route::get('/services/{service}/edit', [\App\Http\Controllers\ServiceController::class, 'edit'])->name('edit');
-    Route::put('/services/{service}', [\App\Http\Controllers\ServiceController::class, 'update'])->name('update');
-    Route::delete('/services/{service}', [\App\Http\Controllers\ServiceController::class, 'destroy'])->name('destroy');
+Route::middleware(['auth', 'role:owner'])->prefix('owner')->group(function () {
+    // Dashboard & Reports
+    Route::get('/dashboard', [\App\Http\Controllers\ReportController::class, 'dashboard'])->name('owner.dashboard');
+
+    // Services Management
+    Route::name('services.')->group(function () {
+        Route::get('/services/create', [\App\Http\Controllers\ServiceController::class, 'create'])->name('create');
+        Route::post('/services', [\App\Http\Controllers\ServiceController::class, 'store'])->name('store');
+        Route::get('/services/{service}/edit', [\App\Http\Controllers\ServiceController::class, 'edit'])->name('edit');
+        Route::put('/services/{service}', [\App\Http\Controllers\ServiceController::class, 'update'])->name('update');
+        Route::delete('/services/{service}', [\App\Http\Controllers\ServiceController::class, 'destroy'])->name('destroy');
+    });
+
+    // Finance Management
+    Route::name('finance.')->group(function () {
+        Route::get('/incomes', [\App\Http\Controllers\FinanceController::class, 'incomes'])->name('incomes');
+        Route::post('/incomes', [\App\Http\Controllers\FinanceController::class, 'storeIncome'])->name('incomes.store');
+        
+        // Expense Management
+        Route::get('/expenses', [\App\Http\Controllers\FinanceController::class, 'expenses'])->name('expenses');
+        Route::post('/expenses', [\App\Http\Controllers\FinanceController::class, 'storeExpense'])->name('expenses.store');
+        Route::delete('/expenses/{expense}', [\App\Http\Controllers\FinanceController::class, 'destroyExpense'])->name('expenses.destroy');
+    });
 });
 
 require __DIR__.'/auth.php';

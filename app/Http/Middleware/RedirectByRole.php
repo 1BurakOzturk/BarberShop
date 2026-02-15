@@ -19,8 +19,7 @@ class RedirectByRole
             // If user is accessing the generic dashboard, redirect to their role-specific area
             if ($request->routeIs('dashboard')) {
                 if ($user->hasRole('owner')) {
-                    // Owner will later go to Filament admin, for now dashboard is fine
-                    return $next($request);
+                    return redirect()->route('owner.dashboard');
                 }
 
                 if ($user->hasRole('barber')) {
