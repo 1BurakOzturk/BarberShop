@@ -22,13 +22,12 @@ Route::middleware('auth')->group(function () {
 
 // ── Barber Routes ────────────────────────────────────────────────
 Route::middleware(['auth', 'role:barber'])->prefix('barber')->name('barber.')->group(function () {
-    Route::get('/appointments', function () {
-        return view('barber.appointments');
-    })->name('appointments');
-
-    Route::get('/availability', function () {
-        return view('barber.availability');
-    })->name('availability');
+    Route::get('/appointments', [\App\Http\Controllers\BarberController::class, 'appointments'])->name('appointments');
+    Route::post('/appointments/{appointment}/status', [\App\Http\Controllers\BarberController::class, 'updateStatus'])->name('appointments.status');
+    
+    Route::get('/availability', [\App\Http\Controllers\BarberController::class, 'availability'])->name('availability');
+    Route::post('/availability', [\App\Http\Controllers\BarberController::class, 'storeDayOff'])->name('availability.store');
+    Route::delete('/availability/{dayOff}', [\App\Http\Controllers\BarberController::class, 'destroyDayOff'])->name('availability.destroy');
 });
 
 // ── Services (Public/Auth Index, Owner Management) ────────────────
