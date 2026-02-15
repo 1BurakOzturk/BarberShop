@@ -46,4 +46,47 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // ── Relationships ───────────────────────────────────────
+
+    /**
+     * Appointments where this user is the customer.
+     */
+    public function customerAppointments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Appointment::class, 'customer_id');
+    }
+
+    /**
+     * Appointments where this user is the barber.
+     */
+    public function barberAppointments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Appointment::class, 'barber_id');
+    }
+
+    /**
+     * Days off for this barber.
+     */
+    public function daysOff(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(BarberDayOff::class, 'barber_id');
+    }
+
+    // ── Helpers ──────────────────────────────────────────────
+
+    public function isOwner(): bool
+    {
+        return $this->hasRole('owner');
+    }
+
+    public function isBarber(): bool
+    {
+        return $this->hasRole('barber');
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->hasRole('customer');
+    }
 }

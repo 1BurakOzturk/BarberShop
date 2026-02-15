@@ -31,9 +31,18 @@ Route::middleware(['auth', 'role:barber'])->prefix('barber')->name('barber.')->g
     })->name('availability');
 });
 
+// ── Services (Public/Auth Index, Owner Management) ────────────────
+Route::middleware(['auth'])->group(function () {
+    Route::get('/services', [\App\Http\Controllers\ServiceController::class, 'index'])->name('services.index');
+});
+
 // ── Owner Routes (non-Filament) ──────────────────────────────────
-Route::middleware(['auth', 'role:owner'])->prefix('owner')->name('owner.')->group(function () {
-    // Owner-specific routes will be added here or via Filament
+Route::middleware(['auth', 'role:owner'])->prefix('owner')->name('services.')->group(function () {
+    Route::get('/services/create', [\App\Http\Controllers\ServiceController::class, 'create'])->name('create');
+    Route::post('/services', [\App\Http\Controllers\ServiceController::class, 'store'])->name('store');
+    Route::get('/services/{service}/edit', [\App\Http\Controllers\ServiceController::class, 'edit'])->name('edit');
+    Route::put('/services/{service}', [\App\Http\Controllers\ServiceController::class, 'update'])->name('update');
+    Route::delete('/services/{service}', [\App\Http\Controllers\ServiceController::class, 'destroy'])->name('destroy');
 });
 
 require __DIR__.'/auth.php';
