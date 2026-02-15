@@ -25,6 +25,14 @@
                         {{ __('Services') }}
                     </x-nav-link>
 
+                    <x-nav-link :href="route('booking.create')" :active="request()->routeIs('booking.*')">
+                        {{ __('Book Appointment') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('my-appointments')" :active="request()->routeIs('my-appointments')">
+                        {{ __('My Appointments') }}
+                    </x-nav-link>
+
                     {{-- Barber-specific links --}}
                     @role('barber')
                         <x-nav-link :href="route('barber.appointments')" :active="request()->routeIs('barber.appointments')">
@@ -106,6 +114,14 @@
 
             <x-responsive-nav-link :href="route('services.index')" :active="request()->routeIs('services.*')">
                 {{ __('Services') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('booking.create')" :active="request()->routeIs('booking.*')">
+                {{ __('Book Appointment') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('my-appointments')" :active="request()->routeIs('my-appointments')">
+                {{ __('My Appointments') }}
             </x-responsive-nav-link>
 
             @role('barber')
