@@ -76,6 +76,7 @@ Route::middleware(['auth', 'role:owner'])->prefix('owner')->group(function () {
     Route::name('finance.')->group(function () {
         Route::get('/incomes', [\App\Http\Controllers\FinanceController::class, 'incomes'])->name('incomes');
         Route::post('/incomes', [\App\Http\Controllers\FinanceController::class, 'storeIncome'])->name('incomes.store');
+        Route::delete('/incomes/{income}', [\App\Http\Controllers\FinanceController::class, 'destroyIncome'])->name('incomes.destroy');
         
         // Expense Management
         Route::get('/expenses', [\App\Http\Controllers\FinanceController::class, 'expenses'])->name('expenses');
