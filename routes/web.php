@@ -33,6 +33,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// ── Booking Routes (Customer Flow) ───────────────────────────────
+Route::middleware(['auth'])->group(function () {
+    Route::get('/book', [\App\Http\Controllers\BookingController::class, 'create'])->name('booking.create');
+    Route::get('/book/confirm', [\App\Http\Controllers\BookingController::class, 'showConfirm'])->name('booking.showConfirm');
+    Route::post('/book', [\App\Http\Controllers\BookingController::class, 'store'])->name('booking.store');
+    
+    Route::get('/my-appointments', [\App\Http\Controllers\BookingController::class, 'index'])->name('my-appointments');
+    Route::post('/appointments/{appointment}/cancel', [\App\Http\Controllers\BookingController::class, 'cancel'])->name('appointments.cancel');
+});
+
 // ── Barber Routes ────────────────────────────────────────────────
 Route::middleware(['auth', 'role:barber'])->prefix('barber')->name('barber.')->group(function () {
     Route::get('/appointments', [\App\Http\Controllers\BarberController::class, 'appointments'])->name('appointments');
